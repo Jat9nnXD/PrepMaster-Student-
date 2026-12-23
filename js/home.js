@@ -21,32 +21,64 @@
     const container = document.getElementById("resume-container");
     if (!container) return;
     const sessions = PMStorage.listActiveSessions();
-    if (sessions.length === 0) {
-      container.innerHTML = "";
-      return;
+    const parts = [];
+
+    if (sessions.length > 0) {
+      const latest = sessions.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0];
+      const isExpired = latest.endAtMs && Date.now() >= latest.endAtMs;
+      const answeredCount = Object.values(latest.responses || {}).filter(
+        (r) => r && r.answer !== null && r.answer !== undefined && String(r.answer).trim() !== ""
+      ).length;
+
+      const label = isExpired
+        ? `Time ended — open to finalize &amp; view result:`
+        : `Unfinished attempt saved in this browser:`;
+      const actionLabel = isExpired ? "Finalize &amp; View" : "Resume Test";
+      const bannerTone = isExpired ? "callout-warning" : "callout-info";
+
+      parts.push(`
+        <div class="callout ${bannerTone} resume-banner" role="region" aria-label="Resume active attempt">
+          <div>
+            <strong>${label}</strong>
+            ${escapeHtml(latest.title || latest.testId)}
+            <span class="muted">(${latest.mode === "live" ? "Live Test" : "Practice Mode"}${latest.exam === "HSC" ? "" : ` • ${answeredCount} answered`})</span>
+          </div>
+          <div class="flex-row">
+            <a href="exam.html?id=${encodeURIComponent(latest.testId)}" class="btn btn-primary btn-sm">${actionLabel}</a>
+            <button type="button" id="discard-session-btn" class="btn btn-secondary btn-sm">Discard</button>
+          </div>
+        </div>
+      `);
     }
 
-    const latest = sessions.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0];
-    const answeredCount = Object.values(latest.responses || {}).filter(
-      (r) => r && r.answer !== null && r.answer !== undefined && String(r.answer).trim() !== ""
-    ).length;
+    const results = PMStorage.getAllResults();
+    const bookmarks = PMStorage.getBookmarks ? PMStorage.getBookmarks() : [];
+    if (results.length > 0 || bookmarks.length > 0) {
+      const jeeResults = results.filter((r) => r.exam === "JEE" && Number.isFinite(r.accuracy));
+      const avgAcc = jeeResults.length
+        ? Math.round(jeeResults.reduce((s, r) => s + r.accuracy, 0) / jeeResults.length)
+        : null;
+      parts.push(`
+        <div class="quick-stats-strip" role="region" aria-label="Your local progress summary">
+          <div class="quick-stat-item">
+            <span class="muted">Saved attempts</span>
+            <strong class="mono">${results.length}</strong>
+          </div>
+          ${avgAcc !== null ? `<div class="quick-stat-item"><span class="muted">Avg JEE accuracy</span><strong class="mono">${avgAcc}%</strong></div>` : ""}
+          <div class="quick-stat-item">
+            <span class="muted">Bookmarked Qs</span>
+            <strong class="mono">${bookmarks.length}</strong>
+          </div>
+          <a href="results.html" class="btn btn-ghost btn-sm" style="margin-left:auto;">Open History &rarr;</a>
+        </div>
+      `);
+    }
 
-    container.innerHTML = `
-      <div class="callout callout-info resume-banner" role="region" aria-label="Resume active attempt">
-        <div>
-          <strong>Unfinished attempt saved in this browser:</strong>
-          ${escapeHtml(latest.title || latest.testId)}
-          <span class="muted">(${latest.mode === "live" ? "Live Test" : "Practice Mode"}${latest.exam === "HSC" ? "" : ` • ${answeredCount} answered`})</span>
-        </div>
-        <div class="flex-row">
-          <a href="exam.html?id=${encodeURIComponent(latest.testId)}" class="btn btn-primary btn-sm">Resume Test</a>
-          <button type="button" id="discard-session-btn" class="btn btn-secondary btn-sm">Discard</button>
-        </div>
-      </div>
-    `;
+    container.innerHTML = parts.join("");
 
     const discardBtn = document.getElementById("discard-session-btn");
-    if (discardBtn) {
+    if (discardBtn && sessions.length > 0) {
+      const latest = sessions.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0];
       discardBtn.addEventListener("click", () => {
         if (confirm("Discard your unfinished attempt? Your saved answers for this session will be removed.")) {
           PMStorage.clearActiveSession(latest.testId);

@@ -106,6 +106,31 @@
       ? `<div class="callout callout-warning mb-3"><strong>Auto-submitted:</strong> Your scheduled or practice timer reached <code>00:00</code>, so your saved answers were submitted automatically.</div>`
       : "";
 
+    // ExamGOAL / MathonGo-inspired Strategy Insights
+    const avgTimeOf = (status) => {
+      const qs = r.questionResults.filter((q) => q.status === status);
+      if (!qs.length) return 0;
+      return Math.round(qs.reduce((sum, q) => sum + (q.timeSec || 0), 0) / qs.length);
+    };
+    const avgRightSec = avgTimeOf("correct");
+    const avgWrongSec = avgTimeOf("incorrect");
+    const avgSkipSec = avgTimeOf("unattempted");
+    const negMarksLost = r.questionResults
+      .filter((q) => q.status === "incorrect")
+      .reduce((sum, q) => sum + Math.abs(q.marksAwarded || 0), 0);
+    const timeTrapThreshold = Math.max(60, Math.round((r.avgTimePerQ || 40) * 1.5));
+    const timeTraps = r.questionResults.filter(
+      (q) => q.status !== "correct" && (q.timeSec || 0) >= timeTrapThreshold
+    );
+
+    const timeTrapHtml = timeTraps.length
+      ? timeTraps
+          .map(
+            (q) => `<span class="badge badge-danger">Q${q.index} (${escapeHtml(q.chapter)} — ${formatDurationShort(q.timeSec)})</span>`
+          )
+          .join(" ")
+      : `<span class="muted" style="font-size:0.86rem;">None flagged — nice time discipline!</span>`;
+
     return `
       <div class="analysis-header">
         <div>
@@ -142,15 +167,24 @@
           <div class="kpi-sub">Avg ${r.avgTimePerQ}s per question</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Breakdown</div>
-          <div class="kpi-value" style="font-size:1.35rem;">
-            <span style="color:var(--success)">+${r.correctCount}</span> /
-            <span style="color:var(--danger)">−${r.incorrectCount}</span> /
-            <span class="muted">${r.unattemptedCount}</span>
-          </div>
-          <div class="kpi-sub">Correct / Wrong / Skipped</div>
+          <div class="kpi-label">Negative Penalty</div>
+          <div class="kpi-value" style="color:${negMarksLost > 0 ? "var(--danger)" : "var(--success)"};">${negMarksLost > 0 ? `−${negMarksLost}` : "0"}</div>
+          <div class="kpi-sub">Marks lost on ${r.incorrectCount} wrong answer${r.incorrectCount === 1 ? "" : "s"}</div>
         </div>
       </div>
+
+      <section class="card mb-3">
+        <h2>Time &amp; Accuracy Strategy</h2>
+        <div class="summary-stats" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); margin-top:12px;">
+          <div class="summary-stat"><span>Avg on Correct</span><strong style="color:var(--success)">${formatDurationShort(avgRightSec)}</strong></div>
+          <div class="summary-stat"><span>Avg on Incorrect</span><strong style="color:var(--danger)">${formatDurationShort(avgWrongSec)}</strong></div>
+          <div class="summary-stat"><span>Avg on Skipped</span><strong>${formatDurationShort(avgSkipSec)}</strong></div>
+        </div>
+        <div class="mt-2" style="font-size:0.88rem;">
+          <strong>Time traps (≥${timeTrapThreshold}s on wrong/skipped):</strong>
+          <div class="flex-row mt-1" style="gap:6px;">${timeTrapHtml}</div>
+        </div>
+      </section>
 
       <div class="two-col-grid">
         <section class="card">
@@ -196,7 +230,7 @@
         <div class="section-header">
           <div>
             <h2 id="solutions-heading">All Answers &amp; Solutions</h2>
-            <p>Review every question alongside your answer, official key, and step-by-step solution.</p>
+            <p>Review every question alongside your answer, official key, and step-by-step solution. Star tricky questions to save them in your Mistake Notebook.</p>
           </div>
         </div>
 
@@ -206,6 +240,7 @@
           <button type="button" class="filter-pill" data-sol-filter="incorrect">Incorrect (${r.incorrectCount})</button>
           <button type="button" class="filter-pill" data-sol-filter="unattempted">Unattempted (${r.unattemptedCount})</button>
           <button type="button" class="filter-pill" data-sol-filter="marked">Marked for Review</button>
+          <button type="button" class="filter-pill" data-sol-filter="bookmarked">★ Bookmarked</button>
         </div>
 
         <div id="solutions-container" class="solutions-list"></div>
@@ -341,6 +376,7 @@
     const list = result.questionResults.filter((q) => {
       if (solFilter === "ALL") return true;
       if (solFilter === "marked") return q.markedForReview;
+      if (solFilter === "bookmarked") return PMStorage.isBookmarked(result.testId, q.id);
       return q.status === solFilter;
     });
 
@@ -351,6 +387,7 @@
 
     container.innerHTML = list
       .map((q) => {
+        const isSaved = PMStorage.isBookmarked(result.testId, q.id);
         const statusLabel =
           q.status === "correct"
             ? `<span class="badge badge-live">Correct (+${q.marksAwarded})</span>`
@@ -402,7 +439,12 @@
                 <span class="badge badge-practice">${q.type === "numerical" ? "Numerical" : "MCQ"}</span>
                 ${q.markedForReview ? `<span class="badge badge-info">Marked Review</span>` : ""}
               </div>
-              ${statusLabel}
+              <div class="flex-row" style="gap:8px;">
+                <button type="button" class="bookmark-btn no-print ${isSaved ? "saved" : ""}" data-bookmark-qid="${escapeHtml(q.id)}" aria-pressed="${isSaved}">
+                  ${isSaved ? "★ Saved" : "☆ Save for Revision"}
+                </button>
+                ${statusLabel}
+              </div>
             </div>
 
             <div class="sol-question">${escapeHtml(q.question)}</div>
@@ -424,6 +466,30 @@
         `;
       })
       .join("");
+
+    container.querySelectorAll("[data-bookmark-qid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qId = btn.getAttribute("data-bookmark-qid");
+        const q = result.questionResults.find((item) => item.id === qId);
+        if (!q) return;
+        const saved = PMStorage.toggleBookmark({
+          testId: result.testId,
+          testTitle: result.title,
+          id: q.id,
+          exam: result.exam,
+          subject: q.subject,
+          chapter: q.chapter,
+          question: q.question,
+          correctAnswer:
+            q.type === "mcq"
+              ? `${letters[q.correctIndex]}. ${q.options?.[q.correctIndex] ?? ""}`
+              : String(q.correctAnswer),
+          solution: q.solution,
+        });
+        showToast(saved ? "Saved to Mistake Notebook!" : "Removed from bookmarks.");
+        renderJeeSolutions();
+      });
+    });
   }
 
   function init() {

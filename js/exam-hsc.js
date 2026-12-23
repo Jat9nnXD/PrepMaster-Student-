@@ -83,20 +83,17 @@ window.HscExamEngine = (function () {
   function buildScoreButtons(maxMarks) {
     const steps = [];
     if (maxMarks <= 1) {
-      steps.push(0, 1);
-    } else if (maxMarks <= 2) {
-      steps.push(0, 0.5, 1, 1.5, 2);
-    } else if (maxMarks <= 3) {
-      steps.push(0, 1, 1.5, 2, 2.5, 3);
-    } else {
+      steps.push(0, 0.5, 1);
+    } else if (maxMarks <= 4) {
       for (let v = 0; v <= maxMarks; v += 0.5) {
-        if (v === 0 || v === maxMarks || v % 1 === 0 || (maxMarks <= 4 && v === maxMarks - 0.5)) {
-          steps.push(v);
-        }
+        steps.push(Math.round(v * 10) / 10);
       }
-      if (!steps.includes(maxMarks)) steps.push(maxMarks);
+    } else {
+      for (let v = 0; v <= maxMarks; v += 1) {
+        steps.push(v);
+      }
     }
-    return Array.from(new Set(steps)).sort((a, b) => a - b);
+    return steps;
   }
 
   function finishWritingAndOpenSelfCheck(reason = "manual") {

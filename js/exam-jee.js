@@ -93,6 +93,7 @@ window.JeeExamEngine = (function () {
   }
 
   function openSubmitModal() {
+    closeDrawer();
     const modal = document.getElementById("submit-modal");
     const grid = document.getElementById("submit-summary-grid");
     const c = computeSummaryCounts();
@@ -308,8 +309,13 @@ window.JeeExamEngine = (function () {
     }
 
     const mobileCount = document.getElementById("mobile-answered-summary");
+    const totalDone = allCounts.answered + allCounts.answeredReview;
     if (mobileCount) {
-      mobileCount.textContent = `${allCounts.answered + allCounts.answeredReview}/${allCounts.total} answered`;
+      mobileCount.textContent = `${totalDone}/${allCounts.total} answered`;
+    }
+    const progressFill = document.getElementById("exam-progress-fill");
+    if (progressFill && allCounts.total > 0) {
+      progressFill.style.width = `${Math.round((totalDone / allCounts.total) * 100)}%`;
     }
   }
 
@@ -480,11 +486,20 @@ window.JeeExamEngine = (function () {
       <div class="subject-tabs-bar">
         <div class="subject-tabs-inner">
           <div id="subject-tabs" class="subject-tabs" role="tablist" aria-label="Subjects"></div>
-          <a href="index.html" class="btn btn-ghost btn-sm" id="exit-home-link">Save &amp; Exit</a>
+          <div class="exam-tools-strip">
+            <button type="button" class="exam-tool-btn" id="open-paper-btn" title="View full question paper">Question Paper</button>
+            <button type="button" class="exam-tool-btn hide-on-mobile" id="open-info-btn" title="View marking scheme & shortcuts">Instructions</button>
+            <button type="button" class="exam-tool-btn hide-on-mobile" id="font-dec-btn" aria-label="Decrease question text size" title="Smaller text">A−</button>
+            <button type="button" class="exam-tool-btn hide-on-mobile" id="font-inc-btn" aria-label="Increase question text size" title="Larger text">A+</button>
+            <button type="button" class="exam-tool-btn hide-on-mobile" id="fullscreen-btn" title="Toggle fullscreen mode">Fullscreen</button>
+            <button type="button" class="exam-tool-btn hide-on-mobile" id="toggle-palette-btn" title="Hide or show question palette">Hide Palette</button>
+            <a href="index.html" class="exam-tool-btn" id="exit-home-link">Save &amp; Exit</a>
+          </div>
         </div>
+        <div class="exam-progress-track" aria-hidden="true"><div id="exam-progress-fill" class="exam-progress-fill"></div></div>
       </div>
 
-      <main class="exam-workspace">
+      <main id="exam-workspace" class="exam-workspace">
         <section id="question-panel" class="question-panel" aria-live="polite"></section>
 
         <aside id="palette-sidebar" class="palette-sidebar" aria-label="Question palette">
@@ -499,6 +514,46 @@ window.JeeExamEngine = (function () {
           </div>
         </aside>
       </main>
+
+      <!-- NTA-style Full Question Paper Modal -->
+      <div id="paper-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="paper-modal-title">
+        <div class="modal modal-wide">
+          <div class="flex-row" style="justify-content:space-between; margin-bottom:10px;">
+            <h2 id="paper-modal-title" style="margin:0;">Full Question Paper</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="close-paper-btn" aria-label="Close question paper">&times; Close</button>
+          </div>
+          <p class="muted" style="font-size:0.86rem; margin-bottom:10px;">Scan the paper quickly and jump directly to any question (your saved progress stays intact).</p>
+          <div id="paper-modal-body"></div>
+        </div>
+      </div>
+
+      <!-- Quick Instructions Modal -->
+      <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+        <div class="modal">
+          <div class="flex-row" style="justify-content:space-between; margin-bottom:10px;">
+            <h2 id="info-modal-title" style="margin:0;">Quick Instructions &amp; Shortcuts</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="close-info-btn" aria-label="Close instructions">&times; Close</button>
+          </div>
+          <div class="table-wrap mb-2">
+            <table>
+              <thead><tr><th>Section</th><th>Correct</th><th>Wrong</th><th>Skipped</th></tr></thead>
+              <tbody>
+                <tr><td>A — MCQ</td><td style="color:var(--success)"><strong>+${test.marking?.mcqCorrect ?? test.marking?.correct ?? 4}</strong></td><td style="color:var(--danger)"><strong>${test.marking?.mcqIncorrect ?? test.marking?.incorrect ?? -1}</strong></td><td>0</td></tr>
+                <tr><td>B — Numerical</td><td style="color:var(--success)"><strong>+${test.marking?.numericalCorrect ?? test.marking?.correct ?? 4}</strong></td><td style="color:var(--danger)"><strong>${test.marking?.numericalIncorrect ?? test.marking?.incorrect ?? -1}</strong></td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.88rem;" class="muted"><strong>Answered &amp; Marked for Review</strong> questions are evaluated in scoring. Refreshing this page never loses your answers.</p>
+          <div class="flex-row mt-2" style="font-size:0.85rem;">
+            <span><span class="kbd">1</span>–<span class="kbd">4</span> Option</span>
+            <span><span class="kbd">S</span> Save &amp; Next</span>
+            <span><span class="kbd">M</span> Mark Review</span>
+            <span><span class="kbd">C</span> Clear</span>
+            <span><span class="kbd">&larr;</span>/<span class="kbd">&rarr;</span> Move</span>
+            <span><span class="kbd">Esc</span> Close modal</span>
+          </div>
+        </div>
+      </div>
 
       <div id="drawer-overlay" class="drawer-overlay"></div>
 
@@ -532,6 +587,87 @@ window.JeeExamEngine = (function () {
       });
     }
 
+    // Apply saved question font size
+    const workspaceEl = document.getElementById("exam-workspace");
+    const applyFontSize = (sz) => {
+      workspaceEl?.classList.remove("font-sm", "font-lg");
+      if (sz === "sm") workspaceEl?.classList.add("font-sm");
+      else if (sz === "lg") workspaceEl?.classList.add("font-lg");
+      localStorage.setItem("pm_exam_font", sz);
+    };
+    applyFontSize(localStorage.getItem("pm_exam_font") || "md");
+    document.getElementById("font-dec-btn")?.addEventListener("click", () => {
+      const cur = localStorage.getItem("pm_exam_font") || "md";
+      applyFontSize(cur === "lg" ? "md" : "sm");
+    });
+    document.getElementById("font-inc-btn")?.addEventListener("click", () => {
+      const cur = localStorage.getItem("pm_exam_font") || "md";
+      applyFontSize(cur === "sm" ? "md" : "lg");
+    });
+
+    // Fullscreen toggle
+    document.getElementById("fullscreen-btn")?.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    // Desktop collapsible palette
+    document.getElementById("toggle-palette-btn")?.addEventListener("click", (e) => {
+      const collapsed = workspaceEl?.classList.toggle("palette-collapsed");
+      e.currentTarget.textContent = collapsed ? "Show Palette" : "Hide Palette";
+    });
+
+    // Question Paper modal
+    const paperModal = document.getElementById("paper-modal");
+    const infoModal = document.getElementById("info-modal");
+    document.getElementById("open-paper-btn")?.addEventListener("click", () => {
+      const body = document.getElementById("paper-modal-body");
+      body.innerHTML = subjects
+        .map((sub) => {
+          const qs = getSubjectQuestions(sub);
+          return `
+            <h3 class="mt-3" style="padding-bottom:6px; border-bottom:2px solid var(--border);">${escapeHtml(sub)} (${qs.length})</h3>
+            ${qs
+              .map((q) => {
+                const idx = test.questions.indexOf(q);
+                const status = getPaletteStatus(q.id);
+                return `
+                  <div class="paper-preview-item">
+                    <div class="flex-row" style="justify-content:space-between; margin-bottom:4px;">
+                      <div>
+                        <strong>Q${idx + 1}.</strong>
+                        <span class="badge badge-practice">Sec ${escapeHtml(q.section || "A")} • ${q.type === "numerical" ? "Numerical" : "MCQ"}</span>
+                        <span class="badge badge-practice">${escapeHtml(status.replace("-", " "))}</span>
+                      </div>
+                      <button type="button" class="btn btn-secondary btn-sm" data-paper-jump="${idx}">Go to Q${idx + 1}</button>
+                    </div>
+                    <div style="font-size:0.93rem; color:var(--text);">${escapeHtml(q.question)}</div>
+                  </div>
+                `;
+              })
+              .join("")}
+          `;
+        })
+        .join("");
+      body.querySelectorAll("[data-paper-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          paperModal.classList.remove("open");
+          navigateToIndex(Number(btn.getAttribute("data-paper-jump")));
+        });
+      });
+      paperModal.classList.add("open");
+    });
+    document.getElementById("close-paper-btn")?.addEventListener("click", () => paperModal.classList.remove("open"));
+    paperModal?.addEventListener("click", (e) => { if (e.target === paperModal) paperModal.classList.remove("open"); });
+
+    // Quick Instructions modal
+    document.getElementById("open-info-btn")?.addEventListener("click", () => infoModal.classList.add("open"));
+    document.getElementById("close-info-btn")?.addEventListener("click", () => infoModal.classList.remove("open"));
+    infoModal?.addEventListener("click", (e) => { if (e.target === infoModal) infoModal.classList.remove("open"); });
+
     document.getElementById("top-submit-btn")?.addEventListener("click", openSubmitModal);
     document.getElementById("side-submit-btn")?.addEventListener("click", openSubmitModal);
     document.getElementById("mobile-submit-btn")?.addEventListener("click", openSubmitModal);
@@ -554,13 +690,18 @@ window.JeeExamEngine = (function () {
   function bindKeyboardShortcuts() {
     document.addEventListener("keydown", (e) => {
       if (isSubmitted) return;
-      const modalOpen = document.getElementById("submit-modal")?.classList.contains("open");
+      const anyModalOpen =
+        document.getElementById("submit-modal")?.classList.contains("open") ||
+        document.getElementById("paper-modal")?.classList.contains("open") ||
+        document.getElementById("info-modal")?.classList.contains("open");
       if (e.key === "Escape") {
         closeSubmitModal();
+        document.getElementById("paper-modal")?.classList.remove("open");
+        document.getElementById("info-modal")?.classList.remove("open");
         closeDrawer();
         return;
       }
-      if (modalOpen) return;
+      if (anyModalOpen) return;
 
       const tag = document.activeElement?.tagName;
       const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";

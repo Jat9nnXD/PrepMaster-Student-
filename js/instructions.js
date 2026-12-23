@@ -8,6 +8,7 @@
   let currentMeta = null;
   let currentTest = null;
   let tickTimer = null;
+  let lastRenderedStatus = null;
 
   function renderPaletteLegend() {
     return `
@@ -254,20 +255,23 @@
     }
 
     if (sched.status === "upcoming") {
+      lastRenderedStatus = sched.status;
       actionArea.innerHTML = `
         <button type="button" class="btn btn-secondary btn-lg" style="width:100%;" disabled>
           Waiting for IST Start Time
         </button>
       `;
     } else {
-      if (!document.getElementById("start-exam-btn")) {
+      if (!document.getElementById("start-exam-btn") || lastRenderedStatus !== sched.status) {
+        const prevChecked = Boolean(document.getElementById("agree-checkbox")?.checked);
+        lastRenderedStatus = sched.status;
         const isLive = sched.status === "live";
         actionArea.innerHTML = `
           <label class="checkbox-row mb-2">
-            <input type="checkbox" id="agree-checkbox" />
+            <input type="checkbox" id="agree-checkbox" ${prevChecked ? "checked" : ""} />
             <span>I have read the instructions and understand this is an independent practice mock saved locally in my browser.</span>
           </label>
-          <button type="button" id="start-exam-btn" class="btn ${isLive ? "btn-success" : "btn-primary"} btn-lg" style="width:100%;" disabled>
+          <button type="button" id="start-exam-btn" class="btn ${isLive ? "btn-success" : "btn-primary"} btn-lg" style="width:100%;" ${prevChecked ? "" : "disabled"}>
             ${isLive ? "Start Live Test" : "Start Practice Test"}
           </button>
         `;

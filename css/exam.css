@@ -155,6 +155,83 @@
   }
 }
 
+/* Exam slim progress bar under subject tabs */
+.exam-progress-track {
+  width: 100%;
+  height: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+.exam-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+.exam-tools-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.exam-tool-btn {
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: all var(--transition);
+}
+.exam-tool-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  text-decoration: none;
+}
+@media (max-width: 720px) {
+  .hide-on-mobile { display: none !important; }
+  .subject-tabs-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    overflow-x: visible;
+  }
+  .subject-tabs {
+    width: 100%;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+  }
+  .subject-tab {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 9px 6px;
+    font-size: 0.8rem;
+  }
+  .exam-tools-strip {
+    justify-content: space-between;
+    padding: 6px 12px;
+    background: var(--surface);
+  }
+  .question-panel {
+    min-height: auto;
+  }
+  .question-body {
+    padding: 16px 14px;
+  }
+  .question-stem {
+    font-size: 1rem;
+    margin-bottom: 14px;
+  }
+}
+
 /* Main 2-column Exam Workspace */
 .exam-workspace {
   max-width: 1440px;
@@ -171,7 +248,20 @@
     padding: 20px 20px 40px;
     align-items: start;
   }
+  .exam-workspace.palette-collapsed {
+    grid-template-columns: 1fr;
+    max-width: 1040px;
+  }
+  .exam-workspace.palette-collapsed .palette-sidebar:not(.drawer-open) {
+    display: none;
+  }
 }
+
+/* Question Font Size Options (NTA accessibility inspired) */
+.font-sm .question-stem { font-size: 0.94rem; }
+.font-sm .option-item { font-size: 0.88rem; }
+.font-lg .question-stem { font-size: 1.24rem; line-height: 1.78; }
+.font-lg .option-item { font-size: 1.08rem; }
 
 /* Question Panel */
 .question-panel {

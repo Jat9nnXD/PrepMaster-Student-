@@ -7,6 +7,7 @@
 const PM_STORAGE_KEYS = {
   activeSessionPrefix: "pm_session_",
   results: "pm_results_v1",
+  bookmarks: "pm_bookmarks_v1",
 };
 
 const PMStorage = {
@@ -137,5 +138,37 @@ const PMStorage = {
     );
     this._write(PM_STORAGE_KEYS.results, merged);
     return { added, total: merged.length };
+  },
+
+  /* ---------- Revision Bookmarks (Personal Mistake Notebook) ---------- */
+
+  getBookmarks() {
+    const list = this._read(PM_STORAGE_KEYS.bookmarks, []);
+    return Array.isArray(list) ? list : [];
+  },
+
+  isBookmarked(testId, qId) {
+    const key = `${testId}::${qId}`;
+    return this.getBookmarks().some((b) => b.key === key);
+  },
+
+  toggleBookmark(entry) {
+    const key = `${entry.testId}::${entry.id}`;
+    const list = this.getBookmarks();
+    const idx = list.findIndex((b) => b.key === key);
+    let saved = false;
+    if (idx >= 0) {
+      list.splice(idx, 1);
+      saved = false;
+    } else {
+      list.unshift({ ...entry, key, savedAt: new Date().toISOString() });
+      saved = true;
+    }
+    this._write(PM_STORAGE_KEYS.bookmarks, list);
+    return saved;
+  },
+
+  clearBookmarks() {
+    return this._write(PM_STORAGE_KEYS.bookmarks, []);
   },
 };

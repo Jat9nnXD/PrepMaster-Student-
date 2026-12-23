@@ -147,8 +147,63 @@
     }
   }
 
+  function renderBookmarks() {
+    const root = document.getElementById("bookmarks-root");
+    const clearBtn = document.getElementById("clear-bookmarks-btn");
+    if (!root) return;
+    const list = PMStorage.getBookmarks();
+    if (clearBtn) clearBtn.disabled = list.length === 0;
+
+    if (list.length === 0) {
+      root.innerHTML = `<div class="empty-state"><h3>No bookmarked questions yet</h3><p>Click <strong>☆ Save for Revision</strong> on any question in your test Analysis to collect tricky problems here.</p></div>`;
+      return;
+    }
+
+    root.innerHTML = `
+      <div class="solutions-list">
+        ${list
+          .map(
+            (b) => `
+              <article class="card">
+                <div class="flex-row" style="justify-content:space-between; margin-bottom:8px;">
+                  <div class="flex-row" style="gap:6px;">
+                    <span class="badge badge-jee">${escapeHtml(b.subject || b.exam)}</span>
+                    <span class="badge badge-practice">${escapeHtml(b.chapter || "General")}</span>
+                    <span class="muted" style="font-size:0.8rem;">${escapeHtml(b.testTitle || b.testId)}</span>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" data-unbm-test="${escapeHtml(b.testId)}" data-unbm-id="${escapeHtml(b.id)}" style="color:var(--danger);">Remove</button>
+                </div>
+                <div style="font-size:0.97rem; margin-bottom:8px; white-space:pre-wrap;">${escapeHtml(b.question)}</div>
+                <div class="callout callout-success" style="font-size:0.88rem; white-space:pre-wrap;"><strong>Answer:</strong> ${escapeHtml(b.correctAnswer)}\n\n<strong>Solution:</strong> ${escapeHtml(b.solution || "")}</div>
+              </article>
+            `
+          )
+          .join("")}
+      </div>
+    `;
+
+    root.querySelectorAll("[data-unbm-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        PMStorage.toggleBookmark({
+          testId: btn.getAttribute("data-unbm-test"),
+          id: btn.getAttribute("data-unbm-id"),
+        });
+        renderBookmarks();
+        showToast("Bookmark removed.");
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     wireControls();
     render();
+    renderBookmarks();
+    document.getElementById("clear-bookmarks-btn")?.addEventListener("click", () => {
+      if (confirm("Remove all bookmarked questions from this browser?")) {
+        PMStorage.clearBookmarks();
+        renderBookmarks();
+        showToast("Bookmarks cleared.");
+      }
+    });
   });
 })();
