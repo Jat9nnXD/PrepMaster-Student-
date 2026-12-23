@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrepMaster Student — Free Mock Exams for JEE Main &amp; Maharashtra HSC</title>
+  <meta name="description" content="Free, ad-free, no-login mock exam website for JEE Main and Maharashtra HSC (Class 12) students. Browser-only results, IST scheduled tests, and instant analysis." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b57d0'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='14' font-weight='800' fill='white' text-anchor='middle'%3EPM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="PrepMaster Student Home">
+        <span class="brand-mark" aria-hidden="true">PM</span>
+        <span class="brand-text">
+          PrepMaster Student
+          <span>Free &bull; No Login &bull; Ad-Free</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="results.html">Past Results</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-text">Dark mode</span>
+        </button>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu">
+          &#9776;
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="results.html">Past Results</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <!-- Compact Hero -->
+      <section class="hero" aria-label="Welcome and live IST clock">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <h1>Free mock exams for JEE Main &amp; Maharashtra HSC</h1>
+            <p>
+              Practice calmly with no login, no ads, and no personal data collected.
+              Scheduled tests open on IST time and stay available in practice mode afterwards.
+              All answers and results stay strictly in your browser.
+            </p>
+            <div class="hero-meta">
+              <span class="badge badge-info">Current JEE Main +4 / −1 / 0 Scheme</span>
+              <span class="badge badge-practice">Saved locally in your browser</span>
+              <span class="badge badge-practice">Original practice questions</span>
+            </div>
+          </div>
+
+          <div class="hero-clock" aria-live="off">
+            <div class="hero-clock-label">Indian Standard Time</div>
+            <div id="ist-clock-time" class="hero-clock-time">--:--:-- IST</div>
+            <div id="ist-clock-date" class="hero-clock-date">Loading date...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active in-progress exam resume banner -->
+      <div id="resume-container"></div>
+
+      <!-- Exam Filter -->
+      <div class="filter-pills" role="group" aria-label="Filter tests by exam">
+        <button type="button" class="filter-pill active" data-exam-filter="ALL">All Exams</button>
+        <button type="button" class="filter-pill" data-exam-filter="JEE">JEE Main</button>
+        <button type="button" class="filter-pill" data-exam-filter="HSC">Maharashtra HSC (Class 12)</button>
+      </div>
+
+      <!-- Today's Test -->
+      <section class="section" aria-labelledby="today-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="today-heading">Today's Test</h2>
+            <p>Live scheduled mocks open at their IST start time. Late joiners receive the remaining time.</p>
+          </div>
+        </div>
+        <div id="today-tests-container" class="cards-grid">
+          <div class="empty-state">Loading today's schedule...</div>
+        </div>
+      </section>
+
+      <!-- Upcoming Tests -->
+      <section class="section" aria-labelledby="upcoming-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="upcoming-heading">Upcoming Tests</h2>
+            <p>Countdowns update live in IST. You can read instructions before the test opens.</p>
+          </div>
+        </div>
+        <div id="upcoming-tests-container" class="cards-grid">
+          <div class="empty-state">Loading upcoming tests...</div>
+        </div>
+      </section>
+
+      <!-- Practice Anytime -->
+      <section class="section" aria-labelledby="practice-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="practice-heading">Practice Anytime</h2>
+            <p>Past scheduled tests and open practice sets with full duration and instant solutions.</p>
+          </div>
+        </div>
+        <div id="practice-tests-container" class="cards-grid">
+          <div class="empty-state">Loading practice tests...</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-disclaimer">
+        <strong>Independent Practice Notice:</strong> PrepMaster Student is a free, open-source practice tool and is
+        <strong>not affiliated with, endorsed by, or connected to the National Testing Agency (NTA) or the Maharashtra State Board of Secondary &amp; Higher Secondary Education (MSBSHSE)</strong>.
+        No personal data is collected; results are stored only in your browser.
+      </div>
+      <div class="footer-links">
+        <a href="about.html">About &amp; Privacy</a>
+        <a href="results.html">Past Results</a>
+        <a id="footer-report-link" href="https://github.com/Jat9nnXD/PrepMaster-Student-/issues/new" target="_blank" rel="noopener noreferrer">Report a mistake</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/schedule.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

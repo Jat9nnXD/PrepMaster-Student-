@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About &amp; Privacy — PrepMaster Student</title>
+  <meta name="description" content="Learn how PrepMaster Student works: free mock exams, zero personal data collected, IST scheduling, non-affiliation disclaimer, and how to add new tests." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b57d0'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='14' font-weight='800' fill='white' text-anchor='middle'%3EPM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">PM</span>
+        <span class="brand-text">
+          PrepMaster Student
+          <span>Free &bull; No Login &bull; Ad-Free</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="results.html">Past Results</a>
+        <a href="about.html" aria-current="page">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle>
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-text">Dark mode</span>
+        </button>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu">&#9776;</button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="results.html">Past Results</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container" style="max-width:860px;">
+      <h1>About PrepMaster Student</h1>
+      <p class="muted">
+        A calm, free, open-source mock exam platform built for JEE Main and Maharashtra HSC (Class 12) students.
+        No accounts, no advertisements, no paywalls, and no trackers.
+      </p>
+
+      <div class="callout callout-warning mt-3">
+        <strong>Non-Affiliation Disclaimer:</strong> PrepMaster Student is an independent student practice project.
+        It is <strong>NOT affiliated with, endorsed by, sponsored by, or officially connected to the National Testing Agency (NTA)
+        or the Maharashtra State Board of Secondary &amp; Higher Secondary Education (MSBSHSE)</strong>.
+        Official logos and trademarks are never used on this website.
+      </div>
+
+      <section class="card mt-3">
+        <h2>Privacy Pledge (Zero Personal Data)</h2>
+        <ul class="rule-list mt-2">
+          <li>We do <strong>not</strong> ask for your name, email, phone number, school, or roll number.</li>
+          <li>There is no backend database, no analytics script, no ad network, and no tracking cookies.</li>
+          <li>Your active test answers, timer state, theme preference, and past scores are stored solely inside your own browser's <code>localStorage</code>.</li>
+          <li>You can export a JSON backup or delete all stored results anytime from the <a href="results.html">Past Results</a> page.</li>
+        </ul>
+      </section>
+
+      <section class="card mt-3">
+        <h2>How IST Scheduling Works</h2>
+        <ul class="rule-list mt-2">
+          <li>Every scheduled test uses <strong>Indian Standard Time (IST, UTC+05:30)</strong>.</li>
+          <li>A test opens automatically at its scheduled start time and closes when <code>startTime + duration</code> finishes.</li>
+          <li>If you join late while a live test is running, your timer starts with <strong>only the remaining time</strong> until the window ends, and it auto-submits when the clock reaches <code>00:00</code>.</li>
+          <li>Once the scheduled window ends, the same test remains open forever in <strong>Practice Mode</strong> with the full duration timer.</li>
+          <li>Refreshing the page during an exam never loses your answers or review marks.</li>
+        </ul>
+      </section>
+
+      <section class="card mt-3">
+        <h2>Exam Modes &amp; Original Content</h2>
+        <ul class="rule-list mt-2">
+          <li><strong>JEE Main Mode:</strong> Familiar subject tabs, 5-state question palette, mark for review, single-correct MCQs, numerical value questions with an on-screen keypad, keyboard shortcuts, and the current <strong>+4 / −1 / 0</strong> marking scheme (negative marking in both Section A and compulsory Section B).</li>
+          <li><strong>Maharashtra HSC (Class 12) Mode:</strong> Board-pattern sections with <em>"attempt any X of Y"</em> rules, written-on-paper timer mode, model answers, step-by-step marking rubrics, and self-evaluation scoring.</li>
+          <li><strong>Content Policy:</strong> Every mock uses <strong>original or explicitly permitted questions</strong>. We never invent or fabricate previous-year exam questions.</li>
+        </ul>
+      </section>
+
+      <section class="card mt-3">
+        <h2>Found a Mistake or Want to Add a Test?</h2>
+        <p class="mt-2">
+          Because all tests live as clean, beginner-friendly JSON files in <code>data/tests/</code>, anyone can spot a typo or contribute a new mock exam.
+        </p>
+        <div class="flex-row mt-2">
+          <a href="https://github.com/Jat9nnXD/PrepMaster-Student-/issues/new?title=%5BMistake%5D+Report" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Report a Mistake on GitHub</a>
+          <a href="https://github.com/Jat9nnXD/PrepMaster-Student-" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View Source &amp; ADDING_TESTS.md</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-disclaimer">
+        PrepMaster Student is an independent free practice tool. Not affiliated with NTA or MSBSHSE.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="results.html">Past Results</a>
+        <a href="https://github.com/Jat9nnXD/PrepMaster-Student-/issues/new" target="_blank" rel="noopener noreferrer">Report a mistake</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+</body>
+</html>

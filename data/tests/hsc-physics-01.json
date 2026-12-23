@@ -1,0 +1,278 @@
+{
+  "id": "hsc-physics-01",
+  "title": "HSC Class 12 Physics — Half-Board Mock 01",
+  "exam": "HSC",
+  "subject": "Physics",
+  "durationMinutes": 90,
+  "totalMarks": 35,
+  "originalContentNotice": "Original Maharashtra HSC board-pattern practice paper (half-length, 35 marks, Sections A–D) written for PrepMaster Student. Not an official MSBSHSE board paper.",
+  "sections": [
+    {
+      "id": "sec-a1",
+      "name": "Section A — Q.1 (MCQs)",
+      "description": "Select and write the correct answer. All 6 sub-questions are compulsory (1 mark each).",
+      "attemptRequired": 6,
+      "marksPerQuestion": 1,
+      "questions": [
+        {
+          "id": "A1-1",
+          "label": "Q.1 (i)",
+          "chapter": "Rotational Dynamics",
+          "marks": 1,
+          "question": "The SI unit of angular momentum is:",
+          "options": ["kg·m/s", "kg·m²/s", "kg·m²/s²", "N·m"],
+          "modelAnswer": "(b) kg·m²/s",
+          "rubric": ["1 mark for stating correct option (b) with answer text."]
+        },
+        {
+          "id": "A1-2",
+          "label": "Q.1 (ii)",
+          "chapter": "Mechanical Properties of Fluids",
+          "marks": 1,
+          "question": "When the radius of a capillary tube is doubled (same liquid and angle of contact), the capillary rise becomes:",
+          "options": ["Double", "Half", "Four times", "One-fourth"],
+          "modelAnswer": "(b) Half — since h = 2T cos θ / (r ρ g), h ∝ 1/r.",
+          "rubric": ["1 mark for correct option (b)."]
+        },
+        {
+          "id": "A1-3",
+          "label": "Q.1 (iii)",
+          "chapter": "Thermodynamics",
+          "marks": 1,
+          "question": "The internal energy of an ideal gas depends only on its:",
+          "options": ["Volume", "Pressure", "Absolute temperature", "Container shape"],
+          "modelAnswer": "(c) Absolute temperature",
+          "rubric": ["1 mark for correct option (c)."]
+        },
+        {
+          "id": "A1-4",
+          "label": "Q.1 (iv)",
+          "chapter": "Current Electricity",
+          "marks": 1,
+          "question": "Kirchhoff's Current Law (junction rule) is a direct consequence of the law of conservation of:",
+          "options": ["Energy", "Linear momentum", "Electric charge", "Mass"],
+          "modelAnswer": "(c) Electric charge",
+          "rubric": ["1 mark for correct option (c)."]
+        },
+        {
+          "id": "A1-5",
+          "label": "Q.1 (v)",
+          "chapter": "Electromagnetic Induction",
+          "marks": 1,
+          "question": "An AC transformer operates on the principle of:",
+          "options": ["Self-induction only", "Mutual induction", "Photoelectric effect", "Total internal reflection"],
+          "modelAnswer": "(b) Mutual induction",
+          "rubric": ["1 mark for correct option (b)."]
+        },
+        {
+          "id": "A1-6",
+          "label": "Q.1 (vi)",
+          "chapter": "Dual Nature of Radiation and Matter",
+          "marks": 1,
+          "question": "The de Broglie wavelength λ of a particle of mass m moving with non-relativistic speed v is:",
+          "options": ["h·m·v", "h / (mv)", "mv / h", "h² / (mv)"],
+          "modelAnswer": "(b) h / (mv)",
+          "rubric": ["1 mark for correct option (b)."]
+        }
+      ]
+    },
+    {
+      "id": "sec-a2",
+      "name": "Section A — Q.2 (Very Short Answer)",
+      "description": "Answer the following in one sentence or formula. All 4 sub-questions are compulsory (1 mark each).",
+      "attemptRequired": 4,
+      "marksPerQuestion": 1,
+      "questions": [
+        {
+          "id": "A2-1",
+          "label": "Q.2 (i)",
+          "chapter": "Rotational Dynamics",
+          "marks": 1,
+          "question": "Define moment of inertia of a rigid body about a given axis of rotation.",
+          "modelAnswer": "The moment of inertia of a rigid body about a given axis is defined as the sum of the products of the masses of its constituent particles and the squares of their perpendicular distances from the axis of rotation: I = Σ m_i r_i².",
+          "rubric": ["1 mark for accurate definition (or equivalent integral form)."]
+        },
+        {
+          "id": "A2-2",
+          "label": "Q.2 (ii)",
+          "chapter": "Electromagnetic Induction",
+          "marks": 1,
+          "question": "State the SI unit of magnetic flux.",
+          "modelAnswer": "The SI unit of magnetic flux is the weber (Wb), where 1 Wb = 1 T·m².",
+          "rubric": ["1 mark for writing weber (Wb)."]
+        },
+        {
+          "id": "A2-3",
+          "label": "Q.2 (iii)",
+          "chapter": "Wave Optics",
+          "marks": 1,
+          "question": "What is a wavefront?",
+          "modelAnswer": "A wavefront is the continuous locus of all particles of a medium that are vibrating in the same phase at a given instant.",
+          "rubric": ["1 mark for stating locus of points vibrating in the same phase."]
+        },
+        {
+          "id": "A2-4",
+          "label": "Q.2 (iv)",
+          "chapter": "Structure of Atoms and Nuclei",
+          "marks": 1,
+          "question": "Write the formula connecting half-life period (T₁/₂) and decay constant (λ) of a radioactive element.",
+          "modelAnswer": "T₁/₂ = ln(2) / λ ≈ 0.693 / λ.",
+          "rubric": ["1 mark for writing T₁/₂ = 0.693 / λ."]
+        }
+      ]
+    },
+    {
+      "id": "sec-b",
+      "name": "Section B (Short Answer — I)",
+      "description": "Attempt any FOUR of the following 6 questions (2 marks each • 8 marks total).",
+      "attemptRequired": 4,
+      "marksPerQuestion": 2,
+      "questions": [
+        {
+          "id": "B-1",
+          "label": "Q.3",
+          "chapter": "Rotational Dynamics",
+          "marks": 2,
+          "question": "A flywheel of moment of inertia 4 kg·m² is accelerated uniformly at 3 rad/s². Calculate the net torque acting on it.",
+          "modelAnswer": "Given: I = 4 kg·m², α = 3 rad/s².\nFormula: τ = I × α\nCalculation: τ = 4 × 3 = 12 N·m.",
+          "rubric": ["1 mark for formula τ = Iα and substitution.", "1 mark for correct answer 12 N·m with unit."]
+        },
+        {
+          "id": "B-2",
+          "label": "Q.4",
+          "chapter": "Mechanical Properties of Fluids",
+          "marks": 2,
+          "question": "Distinguish between cohesive force and adhesive force with one example of each.",
+          "modelAnswer": "Cohesive force is the attractive force between molecules of the same substance (example: attraction between two water molecules).\nAdhesive force is the attractive force between molecules of different substances (example: attraction between water molecules and a glass surface).",
+          "rubric": ["1 mark for cohesive force definition + example.", "1 mark for adhesive force definition + example."]
+        },
+        {
+          "id": "B-3",
+          "label": "Q.5",
+          "chapter": "Thermodynamics",
+          "marks": 2,
+          "question": "State the First Law of Thermodynamics and write its mathematical equation specifying the meaning of each symbol.",
+          "modelAnswer": "The heat energy supplied to a thermodynamic system is equal to the sum of the increase in its internal energy and the work done by the system.\nEquation: Q = ΔU + W\nwhere Q = heat supplied to the system, ΔU = change in internal energy, and W = work done by the system.",
+          "rubric": ["1 mark for clear statement.", "1 mark for equation Q = ΔU + W with symbols explained."]
+        },
+        {
+          "id": "B-4",
+          "label": "Q.6",
+          "chapter": "Current Electricity",
+          "marks": 2,
+          "question": "Two resistors of 10 Ω and 15 Ω are connected in parallel. Calculate their equivalent resistance.",
+          "modelAnswer": "Given: R₁ = 10 Ω, R₂ = 15 Ω.\nFormula: 1/R_p = 1/R₁ + 1/R₂ ⇒ R_p = (R₁ R₂) / (R₁ + R₂).\nR_p = (10 × 15) / (10 + 15) = 150 / 25 = 6 Ω.",
+          "rubric": ["1 mark for parallel formula and substitution.", "1 mark for correct value 6 Ω with unit."]
+        },
+        {
+          "id": "B-5",
+          "label": "Q.7",
+          "chapter": "Wave Optics",
+          "marks": 2,
+          "question": "State any two conditions necessary to obtain a steady (sustained) interference pattern of light.",
+          "modelAnswer": "1. The two light sources must be coherent (constant phase difference).\n2. The two sources should be monochromatic (same wavelength) and narrow/close together so fringes remain distinct.",
+          "rubric": ["1 mark for each valid condition (maximum 2 marks)."]
+        },
+        {
+          "id": "B-6",
+          "label": "Q.8",
+          "chapter": "Dual Nature of Radiation and Matter",
+          "marks": 2,
+          "question": "Define (a) Threshold frequency and (b) Work function of a photosensitive metal.",
+          "modelAnswer": "(a) Threshold frequency (ν₀): The minimum frequency of incident radiation below which no photoelectric emission occurs, regardless of intensity.\n(b) Work function (φ₀): The minimum amount of energy required to liberate an electron just from the surface of a metal (φ₀ = hν₀).",
+          "rubric": ["1 mark for threshold frequency.", "1 mark for work function."]
+        }
+      ]
+    },
+    {
+      "id": "sec-c",
+      "name": "Section C (Short Answer — II)",
+      "description": "Attempt any THREE of the following 5 questions (3 marks each • 9 marks total).",
+      "attemptRequired": 3,
+      "marksPerQuestion": 3,
+      "questions": [
+        {
+          "id": "C-1",
+          "label": "Q.9",
+          "chapter": "Oscillations",
+          "marks": 3,
+          "question": "Derive an expression for the total mechanical energy of a particle performing linear Simple Harmonic Motion (SHM).",
+          "modelAnswer": "Let displacement be x = A sin(ωt + φ) and velocity v = ω√(A² − x²).\n1. Kinetic energy: KE = ½mv² = ½mω²(A² − x²) = ½k(A² − x²), where k = mω².\n2. Potential energy: PE = ∫₀ˣ kx dx = ½kx².\n3. Total energy: E = KE + PE = ½k(A² − x²) + ½kx² = ½kA² = ½mω²A².\nThus total energy in ideal SHM is constant and proportional to the square of amplitude.",
+          "rubric": ["1 mark for KE expression.", "1 mark for PE expression.", "1 mark for adding them to show E = ½kA² = constant."]
+        },
+        {
+          "id": "C-2",
+          "label": "Q.10",
+          "chapter": "Electrostatics",
+          "marks": 3,
+          "question": "A 10 μF capacitor is charged to a potential difference of 200 V. Calculate (a) the charge stored and (b) the electrostatic energy stored in the capacitor.",
+          "modelAnswer": "Given: C = 10 μF = 10 × 10⁻⁶ F, V = 200 V.\n(a) Charge Q = C V = 10 × 10⁻⁶ × 200 = 2 × 10⁻³ C = 2 mC.\n(b) Energy U = ½ C V² = ½ × (10 × 10⁻⁶) × (200)² = 5 × 10⁻⁶ × 4 × 10⁴ = 0.2 J.",
+          "rubric": ["1 mark for Q = CV = 2 mC.", "1 mark for U = ½CV² formula and substitution.", "1 mark for U = 0.2 J with unit."]
+        },
+        {
+          "id": "C-3",
+          "label": "Q.11",
+          "chapter": "Electromagnetic Induction",
+          "marks": 3,
+          "question": "State Faraday's two laws of electromagnetic induction and Lenz's law.",
+          "modelAnswer": "Faraday's First Law: Whenever the magnetic flux linked with a closed circuit changes, an electromotive force (emf) is induced in the circuit.\nFaraday's Second Law: The magnitude of the induced emf is directly proportional to the rate of change of magnetic flux linked with the circuit (e = −dΦ/dt).\nLenz's Law: The direction of the induced current always opposes the change in magnetic flux that produces it (conservation of energy).",
+          "rubric": ["1 mark for Faraday's 1st law.", "1 mark for Faraday's 2nd law (with formula).", "1 mark for Lenz's law."]
+        },
+        {
+          "id": "C-4",
+          "label": "Q.12",
+          "chapter": "Magnetic Materials",
+          "marks": 3,
+          "question": "State any three distinguishing properties comparing diamagnetic, paramagnetic, and ferromagnetic materials.",
+          "modelAnswer": "1. Behavior in external field: Diamagnetic materials are weakly repelled; paramagnetic are weakly attracted; ferromagnetic are strongly attracted.\n2. Magnetic susceptibility (χ): Diamagnetic has small negative χ; paramagnetic has small positive χ; ferromagnetic has very large positive χ.\n3. Effect of temperature: Diamagnetism is independent of temperature; paramagnetism follows Curie's law (χ ∝ 1/T); ferromagnetism loses strong ordering above the Curie temperature.",
+          "rubric": ["1 mark per complete three-way comparison property (up to 3 marks)."]
+        },
+        {
+          "id": "C-5",
+          "label": "Q.13",
+          "chapter": "Structure of Atoms and Nuclei",
+          "marks": 3,
+          "question": "Using Bohr's formula E_n = −13.6 / n² eV for hydrogen, calculate (a) the energy of the electron in the 2nd orbit and (b) the energy of the photon emitted when it jumps from n = 2 to n = 1.",
+          "modelAnswer": "(a) For n = 2: E₂ = −13.6 / 2² = −13.6 / 4 = −3.4 eV.\n(b) For n = 1: E₁ = −13.6 / 1² = −13.6 eV.\nPhoton energy ΔE = E₂ − E₁ = −3.4 − (−13.6) = 10.2 eV.",
+          "rubric": ["1 mark for E₂ = −3.4 eV.", "1 mark for E₁ = −13.6 eV and ΔE formula.", "1 mark for final value 10.2 eV."]
+        }
+      ]
+    },
+    {
+      "id": "sec-d",
+      "name": "Section D (Long Answer)",
+      "description": "Attempt any TWO of the following 3 questions (4 marks each • 8 marks total).",
+      "attemptRequired": 2,
+      "marksPerQuestion": 4,
+      "questions": [
+        {
+          "id": "D-1",
+          "label": "Q.14",
+          "chapter": "Rotational Dynamics",
+          "marks": 4,
+          "question": "What is a conical pendulum? Derive an expression for its time period T in terms of length L, semi-vertical angle θ, and acceleration due to gravity g.",
+          "modelAnswer": "A conical pendulum consists of a tiny bob tied to a light inextensible string rotated in a horizontal circle such that the string traces a cone.\nForces on the bob: weight mg downward and tension T along the string at angle θ to the vertical.\nResolving tension:\n  Vertical balance: T cos θ = mg   ...(1)\n  Horizontal centripetal force: T sin θ = m r ω²   ...(2)\nDividing (2) by (1): tan θ = r ω² / g ⇒ ω² = g tan θ / r.\nSince r = L sin θ: ω² = g / (L cos θ) ⇒ ω = √[g / (L cos θ)].\nTherefore, time period T = 2π / ω = 2π √(L cos θ / g).",
+          "rubric": ["1 mark for definition + force diagram description.", "1 mark for vertical & horizontal equations.", "1 mark for solving ω with r = L sin θ.", "1 mark for final expression T = 2π√(L cos θ / g)."]
+        },
+        {
+          "id": "D-2",
+          "label": "Q.15",
+          "chapter": "AC Circuits",
+          "marks": 4,
+          "question": "Derive the expression for resonant frequency f_r in a series LCR circuit. Hence calculate the resonant frequency when L = 1 H and C = 1 μF.",
+          "modelAnswer": "Impedance of a series LCR circuit: Z = √[R² + (X_L − X_C)²].\nAt resonance, impedance Z is minimum (Z = R) and current is maximum. This occurs when X_L = X_C:\n  ω_r L = 1 / (ω_r C) ⇒ ω_r² = 1 / (LC) ⇒ ω_r = 1 / √(LC).\nSince ω_r = 2π f_r: f_r = 1 / [2π √(LC)].\nNumerical: L = 1 H, C = 1 × 10⁻⁶ F.\n  √(LC) = √(10⁻⁶) = 10⁻³ s.\n  f_r = 1 / (2π × 10⁻³) = 1000 / 6.2832 ≈ 159.15 Hz.",
+          "rubric": ["1 mark for impedance formula and condition X_L = X_C.", "1 mark for deriving f_r = 1/(2π√LC).", "1 mark for numerical substitution.", "1 mark for final answer ≈ 159.15 Hz."]
+        },
+        {
+          "id": "D-3",
+          "label": "Q.16",
+          "chapter": "Semiconductor Devices",
+          "marks": 4,
+          "question": "Explain the construction and working of a centre-tapped full-wave rectifier using two p-n junction diodes. Why is it preferred over a half-wave rectifier?",
+          "modelAnswer": "Construction: Uses a step-down transformer with a centre-tapped secondary winding, two diodes D₁ and D₂ connected to the outer ends, and a load resistor R_L connected between the common cathodes and the centre tap.\nWorking:\n- During the positive half-cycle: A is positive and B is negative with respect to centre tap. D₁ is forward biased (conducts) and D₂ is reverse biased (blocks). Current flows through R_L from X to Y.\n- During the negative half-cycle: B is positive and A is negative. D₂ conducts and D₁ blocks. Current again flows through R_L in the same direction (X to Y).\nThus both half-cycles are converted into unidirectional pulsating DC.\nPreference: Higher efficiency (max ~81.2% vs ~40.6% for half-wave), lower ripple factor (~0.48 vs ~1.21), and smoother DC output.",
+          "rubric": ["1 mark for construction/components.", "1 mark for positive half-cycle working.", "1 mark for negative half-cycle working.", "1 mark for efficiency/ripple advantage over half-wave."]
+        }
+      ]
+    }
+  ]
+}

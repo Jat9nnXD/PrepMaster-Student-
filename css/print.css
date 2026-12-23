@@ -1,0 +1,86 @@
+/* ==========================================================================
+   PrepMaster Student — Clean "Save as PDF" Print Stylesheet
+   ========================================================================== */
+
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-subtle: #f4f6fa;
+    --text: #111827;
+    --text-muted: #4b5563;
+    --text-subtle: #6b7280;
+    --border: #d1d5db;
+    --border-strong: #9ca3af;
+    --primary: #0b57d0;
+    --primary-soft: #e8f0fe;
+    --primary-soft-text: #0842a0;
+    --success: #137333;
+    --success-soft: #e6f4ea;
+    --success-soft-text: #0d5525;
+    --danger: #b3261e;
+    --danger-soft: #fce8e6;
+    --danger-soft-text: #8c1d18;
+    --warning-soft: #fef3d6;
+    --warning-soft-text: #6e3b00;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11pt;
+  }
+
+  .site-header,
+  .site-footer,
+  .no-print,
+  .filter-pills,
+  .theme-toggle,
+  .toast,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .card,
+  .kpi-card,
+  .solution-card {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+
+  .two-col-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  a {
+    color: #111827 !important;
+    text-decoration: none !important;
+  }
+
+  .print-only-header {
+    display: block !important;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #111827;
+  }
+}
+
+.print-only-header {
+  display: none;
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Past Results — PrepMaster Student</title>
+  <meta name="description" content="View, analyze, export, or delete your past mock exam attempts stored privately in your browser." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b57d0'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='14' font-weight='800' fill='white' text-anchor='middle'%3EPM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">PM</span>
+        <span class="brand-text">
+          PrepMaster Student
+          <span>Free &bull; No Login &bull; Ad-Free</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="results.html" aria-current="page">Past Results</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle>
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-text">Dark mode</span>
+        </button>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu">&#9776;</button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="results.html" aria-current="page">Past Results</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h1>Past Results</h1>
+          <p>Saved only in this browser on your device — never uploaded anywhere.</p>
+        </div>
+        <div class="flex-row">
+          <button type="button" id="export-results-btn" class="btn btn-secondary btn-sm">Export Backup JSON</button>
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+            Import Backup
+            <input type="file" id="import-results-input" accept="application/json" hidden />
+          </label>
+          <button type="button" id="clear-all-btn" class="btn btn-ghost btn-sm" style="color:var(--danger);">Clear All</button>
+        </div>
+      </div>
+
+      <div class="filter-pills" role="group" aria-label="Filter past results by exam">
+        <button type="button" class="filter-pill active" data-res-filter="ALL">All Attempts</button>
+        <button type="button" class="filter-pill" data-res-filter="JEE">JEE Main</button>
+        <button type="button" class="filter-pill" data-res-filter="HSC">HSC Class 12</button>
+      </div>
+
+      <div id="results-root"></div>
+
+      <div class="callout callout-info mt-4">
+        <strong>Tip:</strong> Because PrepMaster collects zero personal data and uses no account login, clearing your browser data will remove your saved results. Use <strong>Export Backup JSON</strong> whenever you want a copy for yourself.
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-disclaimer">
+        Not affiliated with NTA or the Maharashtra State Board (MSBSHSE). All data stays strictly in your browser's local storage.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About &amp; Privacy</a>
+        <a href="https://github.com/Jat9nnXD/PrepMaster-Student-/issues/new" target="_blank" rel="noopener noreferrer">Report a mistake</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/schedule.js"></script>
+  <script src="js/results.js"></script>
+</body>
+</html>

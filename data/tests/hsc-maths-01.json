@@ -1,0 +1,267 @@
+{
+  "id": "hsc-maths-01",
+  "title": "HSC Class 12 Mathematics — Half-Board Mock 01",
+  "exam": "HSC",
+  "subject": "Mathematics",
+  "durationMinutes": 90,
+  "totalMarks": 40,
+  "originalContentNotice": "Original Maharashtra HSC board-pattern practice paper (half-length, 40 marks, including 2-mark Section A MCQs) written for PrepMaster Student. Not an official MSBSHSE board paper.",
+  "sections": [
+    {
+      "id": "sec-a1",
+      "name": "Section A — Q.1 (MCQs)",
+      "description": "Select and write the correct answer. All 4 sub-questions are compulsory (2 marks each, matching HSC Maths).",
+      "attemptRequired": 4,
+      "marksPerQuestion": 2,
+      "questions": [
+        {
+          "id": "A1-1",
+          "label": "Q.1 (i)",
+          "chapter": "Mathematical Logic",
+          "marks": 2,
+          "question": "The negation of the conditional statement (p → q) is logically equivalent to:",
+          "options": ["p ∧ ~q", "~p ∧ q", "p ∨ ~q", "~p → ~q"],
+          "modelAnswer": "(a) p ∧ ~q (since ~(p → q) ≡ ~(~p ∨ q) ≡ p ∧ ~q).",
+          "rubric": ["2 marks for selecting and writing correct option (a) p ∧ ~q."]
+        },
+        {
+          "id": "A1-2",
+          "label": "Q.1 (ii)",
+          "chapter": "Matrices",
+          "marks": 2,
+          "question": "The inverse of the diagonal matrix A = [[1, 0], [0, 2]] is:",
+          "options": ["[[1, 0], [0, 2]]", "[[1, 0], [0, 1/2]]", "[[1/2, 0], [0, 1]]", "[[2, 0], [0, 1]]"],
+          "modelAnswer": "(b) [[1, 0], [0, 1/2]]",
+          "rubric": ["2 marks for correct option (b)."]
+        },
+        {
+          "id": "A1-3",
+          "label": "Q.1 (iii)",
+          "chapter": "Differentiation",
+          "marks": 2,
+          "question": "If y = sin(3x), then dy/dx is:",
+          "options": ["cos(3x)", "3 cos(3x)", "−3 cos(3x)", "(1/3) cos(3x)"],
+          "modelAnswer": "(b) 3 cos(3x)",
+          "rubric": ["2 marks for correct option (b)."]
+        },
+        {
+          "id": "A1-4",
+          "label": "Q.1 (iv)",
+          "chapter": "Probability Distributions",
+          "marks": 2,
+          "question": "A discrete random variable X takes values 0, 1, 2 with probabilities 0.3, 0.5, 0.2 respectively. Its expected value E(X) is:",
+          "options": ["0.7", "0.8", "0.9", "1.0"],
+          "modelAnswer": "(c) 0.9 — E(X) = 0(0.3) + 1(0.5) + 2(0.2) = 0 + 0.5 + 0.4 = 0.9.",
+          "rubric": ["2 marks for correct option (c) 0.9."]
+        }
+      ]
+    },
+    {
+      "id": "sec-a2",
+      "name": "Section A — Q.2 (Very Short Answer)",
+      "description": "Answer the following in one line. All 4 sub-questions are compulsory (1 mark each).",
+      "attemptRequired": 4,
+      "marksPerQuestion": 1,
+      "questions": [
+        {
+          "id": "A2-1",
+          "label": "Q.2 (i)",
+          "chapter": "Mathematical Logic",
+          "marks": 1,
+          "question": "State the truth value of the compound statement: \"2 + 3 = 5 and 7 is an even number.\"",
+          "modelAnswer": "False (T ∧ F ≡ F).",
+          "rubric": ["1 mark for stating False."]
+        },
+        {
+          "id": "A2-2",
+          "label": "Q.2 (ii)",
+          "chapter": "Vectors",
+          "marks": 1,
+          "question": "Write the direction cosines of the positive X-axis.",
+          "modelAnswer": "(1, 0, 0) since it makes angles 0°, 90°, 90° with the X, Y, Z axes.",
+          "rubric": ["1 mark for writing 1, 0, 0."]
+        },
+        {
+          "id": "A2-3",
+          "label": "Q.2 (iii)",
+          "chapter": "Differential Equations",
+          "marks": 1,
+          "question": "Write the order of the differential equation: dy/dx + y = e^x.",
+          "modelAnswer": "Order = 1.",
+          "rubric": ["1 mark for stating 1."]
+        },
+        {
+          "id": "A2-4",
+          "label": "Q.2 (iv)",
+          "chapter": "Indefinite Integration",
+          "marks": 1,
+          "question": "Evaluate: ∫ 5 dx.",
+          "modelAnswer": "5x + C (where C is the constant of integration).",
+          "rubric": ["1 mark for 5x + C."]
+        }
+      ]
+    },
+    {
+      "id": "sec-b",
+      "name": "Section B (Short Answer — I)",
+      "description": "Attempt any FOUR of the following 6 questions (2 marks each • 8 marks total).",
+      "attemptRequired": 4,
+      "marksPerQuestion": 2,
+      "questions": [
+        {
+          "id": "B-1",
+          "label": "Q.3",
+          "chapter": "Mathematical Logic",
+          "marks": 2,
+          "question": "Construct the truth table for the statement pattern ~(p ∨ q).",
+          "modelAnswer": "Rows (p, q | p ∨ q | ~(p ∨ q)):\n• T, T | T | F\n• T, F | T | F\n• F, T | T | F\n• F, F | F | T",
+          "rubric": ["1 mark for correct p ∨ q column.", "1 mark for correct ~(p ∨ q) column."]
+        },
+        {
+          "id": "B-2",
+          "label": "Q.4",
+          "chapter": "Matrices",
+          "marks": 2,
+          "question": "Find the value of x if the matrix [[2, 3], [4, x]] is singular.",
+          "modelAnswer": "For a singular matrix, det = 0:\n2x − (3)(4) = 0 ⇒ 2x − 12 = 0 ⇒ x = 6.",
+          "rubric": ["1 mark for setting determinant = 0.", "1 mark for x = 6."]
+        },
+        {
+          "id": "B-3",
+          "label": "Q.5",
+          "chapter": "Trigonometric Functions",
+          "marks": 2,
+          "question": "Find the principal solutions of sin θ = 1/2.",
+          "modelAnswer": "We need θ ∈ [0, 2π) such that sin θ = 1/2.\nsin(π/6) = 1/2, and sin(π − π/6) = sin(5π/6) = 1/2.\nPrincipal solutions: θ = π/6 and θ = 5π/6.",
+          "rubric": ["1 mark for θ = π/6.", "1 mark for θ = 5π/6."]
+        },
+        {
+          "id": "B-4",
+          "label": "Q.6",
+          "chapter": "Vectors",
+          "marks": 2,
+          "question": "Show that the vectors a = 2î − ĵ + 2k̂ and b = î + 4ĵ + k̂ are perpendicular to each other.",
+          "modelAnswer": "Compute dot product: a · b = (2)(1) + (−1)(4) + (2)(1) = 2 − 4 + 2 = 0.\nSince a · b = 0 and both vectors are non-zero, a ⊥ b.",
+          "rubric": ["1 mark for correct dot product setup.", "1 mark for showing result = 0 and concluding perpendicular."]
+        },
+        {
+          "id": "B-5",
+          "label": "Q.7",
+          "chapter": "Differentiation",
+          "marks": 2,
+          "question": "Find dy/dx if y = x² · e^x.",
+          "modelAnswer": "Using product rule:\ndy/dx = x² (d/dx)(e^x) + e^x (d/dx)(x²) = x² e^x + 2x e^x = e^x (x² + 2x).",
+          "rubric": ["1 mark for applying product rule.", "1 mark for simplified answer e^x(x² + 2x)."]
+        },
+        {
+          "id": "B-6",
+          "label": "Q.8",
+          "chapter": "Definite Integration",
+          "marks": 2,
+          "question": "Evaluate: ∫₁³ 2x dx.",
+          "modelAnswer": "∫₁³ 2x dx = [x²]₁³ = 3² − 1² = 9 − 1 = 8.",
+          "rubric": ["1 mark for antiderivative x².", "1 mark for correct evaluation = 8."]
+        }
+      ]
+    },
+    {
+      "id": "sec-c",
+      "name": "Section C (Short Answer — II)",
+      "description": "Attempt any FOUR of the following 6 questions (3 marks each • 12 marks total).",
+      "attemptRequired": 4,
+      "marksPerQuestion": 3,
+      "questions": [
+        {
+          "id": "C-1",
+          "label": "Q.9",
+          "chapter": "Pair of Straight Lines",
+          "marks": 3,
+          "question": "Find the acute angle θ between the lines represented by x² − 5xy + 6y² = 0.",
+          "modelAnswer": "Compare with ax² + 2hxy + by² = 0: a = 1, h = −5/2, b = 6.\nFormula: tan θ = |2√(h² − ab) / (a + b)|.\nh² − ab = 25/4 − 6 = 1/4 ⇒ √(h² − ab) = 1/2.\ntan θ = |2(1/2) / (1 + 6)| = 1/7.\nTherefore θ = tan⁻¹(1/7).",
+          "rubric": ["1 mark for identifying a, h, b.", "1 mark for angle formula and substitution.", "1 mark for θ = tan⁻¹(1/7)."]
+        },
+        {
+          "id": "C-2",
+          "label": "Q.10",
+          "chapter": "Vectors",
+          "marks": 3,
+          "question": "Find the area of the parallelogram whose adjacent sides are given by a = î + ĵ and b = ĵ + k̂.",
+          "modelAnswer": "Area = |a × b|.\na × b = |î ĵ k̂; 1 1 0; 0 1 1| = î(1 − 0) − ĵ(1 − 0) + k̂(1 − 0) = î − ĵ + k̂.\n|a × b| = √(1² + (−1)² + 1²) = √3 sq. units.",
+          "rubric": ["1 mark for determinant setup.", "1 mark for a × b = î − ĵ + k̂.", "1 mark for magnitude √3 sq. units."]
+        },
+        {
+          "id": "C-3",
+          "label": "Q.11",
+          "chapter": "Applications of Derivatives",
+          "marks": 3,
+          "question": "Find the equation of the tangent to the curve y = x² + 3x at the point where x = 1.",
+          "modelAnswer": "At x = 1, y = 1² + 3(1) = 4. So the point is (1, 4).\nSlope m = dy/dx = 2x + 3. At x = 1, m = 2(1) + 3 = 5.\nTangent equation: y − 4 = 5(x − 1) ⇒ 5x − y − 1 = 0.",
+          "rubric": ["1 mark for point (1, 4).", "1 mark for slope m = 5.", "1 mark for final equation 5x − y − 1 = 0."]
+        },
+        {
+          "id": "C-4",
+          "label": "Q.12",
+          "chapter": "Definite Integration",
+          "marks": 3,
+          "question": "Evaluate: I = ∫₀^(π/2) [√(sin x) / (√(sin x) + √(cos x))] dx.",
+          "modelAnswer": "Let I = ∫₀^(π/2) [√(sin x) / (√(sin x) + √(cos x))] dx   ...(1)\nUsing ∫₀ᵃ f(x) dx = ∫₀ᵃ f(a − x) dx with a = π/2:\nI = ∫₀^(π/2) [√(cos x) / (√(cos x) + √(sin x))] dx   ...(2)\nAdding (1) and (2): 2I = ∫₀^(π/2) 1 dx = π/2 ⇒ I = π/4.",
+          "rubric": ["1 mark for applying the property x → π/2 − x.", "1 mark for adding (1) + (2) to get 2I = π/2.", "1 mark for I = π/4."]
+        },
+        {
+          "id": "C-5",
+          "label": "Q.13",
+          "chapter": "Differential Equations",
+          "marks": 3,
+          "question": "Find the general solution of the differential equation dy/dx = y / x (for x > 0, y > 0).",
+          "modelAnswer": "Separate variables: dy / y = dx / x.\nIntegrate both sides: ∫(1/y) dy = ∫(1/x) dx.\nln(y) = ln(x) + ln(C) ⇒ ln(y) = ln(Cx) ⇒ y = Cx.",
+          "rubric": ["1 mark for separating variables.", "1 mark for integrating to logarithms.", "1 mark for general solution y = Cx."]
+        },
+        {
+          "id": "C-6",
+          "label": "Q.14",
+          "chapter": "Binomial Distribution",
+          "marks": 3,
+          "question": "A fair coin is tossed 4 times. Find the probability of obtaining exactly 3 heads.",
+          "modelAnswer": "Here n = 4, p = 1/2, q = 1/2, x = 3.\nP(X = 3) = ⁴C₃ (1/2)³ (1/2)¹ = 4 × (1/16) = 1/4 = 0.25.",
+          "rubric": ["1 mark for identifying n, p, q and binomial formula.", "1 mark for substitution.", "1 mark for final answer 1/4 (or 0.25)."]
+        }
+      ]
+    },
+    {
+      "id": "sec-d",
+      "name": "Section D (Long Answer)",
+      "description": "Attempt any TWO of the following 3 questions (4 marks each • 8 marks total).",
+      "attemptRequired": 2,
+      "marksPerQuestion": 4,
+      "questions": [
+        {
+          "id": "D-1",
+          "label": "Q.15",
+          "chapter": "Matrices",
+          "marks": 4,
+          "question": "Solve the linear equations by the matrix inversion method: x + y = 5 and 2x − y = 1.",
+          "modelAnswer": "Write AX = B where A = [[1, 1], [2, −1]], X = [[x], [y]], B = [[5], [1]].\ndet(A) = (1)(−1) − (1)(2) = −3 ≠ 0, so A⁻¹ exists.\nA⁻¹ = (1 / −3) [[−1, −1], [−2, 1]].\nX = A⁻¹B = (−1/3) [[−5 − 1], [−10 + 1]] = (−1/3) [[−6], [−9]] = [[2], [3]].\nHence x = 2, y = 3.",
+          "rubric": ["1 mark for matrix form AX = B.", "1 mark for det(A) = −3.", "1 mark for computing A⁻¹.", "1 mark for final solution x = 2, y = 3."]
+        },
+        {
+          "id": "D-2",
+          "label": "Q.16",
+          "chapter": "Line and Plane",
+          "marks": 4,
+          "question": "Find the vector and Cartesian equations of the plane passing through A(1, 2, 3) and perpendicular to the vector n = 2î − ĵ + 4k̂.",
+          "modelAnswer": "Position vector a = î + 2ĵ + 3k̂, normal n = 2î − ĵ + 4k̂.\nVector equation: r · n = a · n.\na · n = (1)(2) + (2)(−1) + (3)(4) = 2 − 2 + 12 = 12.\nSo vector equation: r · (2î − ĵ + 4k̂) = 12.\nPutting r = xî + yĵ + zk̂ gives Cartesian equation: 2x − y + 4z = 12.",
+          "rubric": ["1 mark for writing r · n = a · n.", "1 mark for computing a · n = 12.", "1 mark for vector equation.", "1 mark for Cartesian equation 2x − y + 4z = 12."]
+        },
+        {
+          "id": "D-3",
+          "label": "Q.17",
+          "chapter": "Linear Programming",
+          "marks": 4,
+          "question": "Maximize Z = 3x + 4y subject to x + y ≤ 4, x ≥ 0, y ≥ 0 using the graphical corner-point method.",
+          "modelAnswer": "Boundary line: x + y = 4 passes through (4, 0) and (0, 4).\nFeasible region is the triangle with vertices O(0, 0), A(4, 0), and B(0, 4).\nEvaluate Z = 3x + 4y at each corner:\n• O(0, 0): Z = 0\n• A(4, 0): Z = 12\n• B(0, 4): Z = 16\nTherefore, the maximum value of Z is 16 at the point (0, 4).",
+          "rubric": ["1 mark for intercepts (4, 0) and (0, 4).", "1 mark for identifying feasible region corners.", "1 mark for evaluating Z at all 3 vertices.", "1 mark for conclusion Z_max = 16 at (0, 4)."]
+        }
+      ]
+    }
+  ]
+}

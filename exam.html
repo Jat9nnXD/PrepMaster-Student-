@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam — PrepMaster Student</title>
+  <meta name="description" content="Distraction-free mock exam interface with auto-save, live timer, question palette, and keyboard support." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b57d0'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='14' font-weight='800' fill='white' text-anchor='middle'%3EPM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/exam.css" />
+  <link rel="stylesheet" href="css/print.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body class="exam-body">
+  <a href="#exam-root" class="skip-link">Skip to exam content</a>
+
+  <div id="exam-root">
+    <div class="container" style="padding-top:48px;">
+      <div class="empty-state">Loading your exam securely in this browser...</div>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+    <div class="modal">
+      <h2 id="submit-modal-title">Submit Test?</h2>
+      <p class="muted" id="submit-modal-subtitle">Review your question summary before submitting. You will immediately see your full analysis and solutions.</p>
+      <div id="submit-summary-grid" class="summary-stats"></div>
+      <div class="modal-actions">
+        <button type="button" id="cancel-submit-btn" class="btn btn-secondary">Continue Test</button>
+        <button type="button" id="confirm-submit-btn" class="btn btn-success">Submit &amp; View Analysis</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/schedule.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/exam-jee.js"></script>
+  <script src="js/exam-hsc.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const root = document.getElementById("exam-root");
+      const testId = getQueryParam("id");
+      if (!testId) {
+        root.innerHTML = `<div class="container" style="padding-top:48px;"><div class="callout callout-danger"><strong>No test selected.</strong> Return to the <a href="index.html">Home page</a> to choose a mock exam.</div></div>`;
+        return;
+      }
+
+      try {
+        const { meta, test } = await PMData.loadTest(testId);
+        document.title = `${test.title} — PrepMaster Student`;
+
+        if (meta.exam === "JEE") {
+          window.JeeExamEngine.start(meta, test, root);
+        } else if (meta.exam === "HSC") {
+          window.HscExamEngine.start(meta, test, root);
+        } else {
+          root.innerHTML = `<div class="container" style="padding-top:48px;"><div class="callout callout-warning"><strong>Unknown exam type.</strong> <a href="index.html">Return Home</a></div></div>`;
+        }
+      } catch (err) {
+        root.innerHTML = `<div class="container" style="padding-top:48px;"><div class="callout callout-danger"><strong>Failed to load test.</strong> ${escapeHtml(err.message)} <a href="index.html">Return Home</a></div></div>`;
+      }
+    });
+  </script>
+</body>
+</html>

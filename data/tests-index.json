@@ -1,0 +1,80 @@
+{
+  "updatedAtIST": "2026-12-23T18:00:00+05:30",
+  "tests": [
+    {
+      "id": "jee-mock-01",
+      "title": "JEE Main Mock 01 — Compact PCM Mock",
+      "exam": "JEE",
+      "patternLabel": "Paper 1 Pattern (+4 / −1 / 0)",
+      "description": "30 original questions (Physics, Chemistry, Mathematics) with 8 MCQs and 2 compulsory numericals per subject using the current JEE Main marking scheme.",
+      "subjects": ["Physics", "Chemistry", "Mathematics"],
+      "syllabus": "Full Syllabus Highlights (Original Practice Set)",
+      "startTimeIST": "2026-12-23T18:00:00+05:30",
+      "durationMinutes": 60,
+      "questionCount": 30,
+      "totalMarks": 120,
+      "practiceOnly": false,
+      "file": "data/tests/jee-mock-01.json"
+    },
+    {
+      "id": "jee-upcoming-01",
+      "title": "JEE Main Mock 02 — Weekend Sprint",
+      "exam": "JEE",
+      "patternLabel": "Paper 1 Pattern (+4 / −1 / 0)",
+      "description": "Scheduled 15-question original mock across Physics, Chemistry, and Mathematics. Opens strictly at the IST start time.",
+      "subjects": ["Physics", "Chemistry", "Mathematics"],
+      "syllabus": "Mechanics, Electricity, Kinetics, Bonding, Calculus & Vectors",
+      "startTimeIST": "2026-12-26T10:00:00+05:30",
+      "durationMinutes": 30,
+      "questionCount": 15,
+      "totalMarks": 60,
+      "practiceOnly": false,
+      "file": "data/tests/jee-upcoming-01.json"
+    },
+    {
+      "id": "hsc-maths-01",
+      "title": "HSC Class 12 Mathematics — Half-Board Mock 01",
+      "exam": "HSC",
+      "patternLabel": "Board Pattern (Paper + Self-Check)",
+      "description": "40-mark original half-board mock with Sections A–D, 2-mark MCQs, internal choice, model answers, and step-by-step marking rubrics.",
+      "subjects": ["Mathematics"],
+      "syllabus": "Logic, Matrices, Trig, Vectors, Calculus, DE, Probability & LPP",
+      "startTimeIST": "2026-12-27T10:00:00+05:30",
+      "durationMinutes": 90,
+      "questionCount": 23,
+      "totalMarks": 40,
+      "practiceOnly": false,
+      "file": "data/tests/hsc-maths-01.json"
+    },
+    {
+      "id": "jee-practice-01",
+      "title": "JEE Main Practice 01 — Core Concepts",
+      "exam": "JEE",
+      "patternLabel": "Paper 1 Pattern (+4 / −1 / 0)",
+      "description": "Previously scheduled sprint mock now open anytime in full-duration practice mode with instant step-by-step analysis.",
+      "subjects": ["Physics", "Chemistry", "Mathematics"],
+      "syllabus": "Units, Kinematics, Thermo, Ionic Equilibrium, Trig & Straight Lines",
+      "startTimeIST": "2026-12-18T09:00:00+05:30",
+      "durationMinutes": 30,
+      "questionCount": 15,
+      "totalMarks": 60,
+      "practiceOnly": false,
+      "file": "data/tests/jee-practice-01.json"
+    },
+    {
+      "id": "hsc-physics-01",
+      "title": "HSC Class 12 Physics — Half-Board Mock 01",
+      "exam": "HSC",
+      "patternLabel": "Board Pattern (Paper + Self-Check)",
+      "description": "35-mark original half-board paper (Sections A–D) written on paper and self-checked with model answers and marking points.",
+      "subjects": ["Physics"],
+      "syllabus": "Rotational Dynamics, Fluids, Thermo, Electricity, EMI, Optics & Semiconductors",
+      "startTimeIST": "2026-12-19T14:00:00+05:30",
+      "durationMinutes": 90,
+      "questionCount": 24,
+      "totalMarks": 35,
+      "practiceOnly": false,
+      "file": "data/tests/hsc-physics-01.json"
+    }
+  ]
+}
